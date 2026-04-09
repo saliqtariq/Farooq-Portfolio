@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+:root {
+  --canvas: #edf3fa;
+  --panel: #ffffff;
+  --ink: #081225;
+  --soft: #3d5369;
+  --edge: #c6d4e4;
+  --accent: #0d9488;
+  --highlight: #ea580c;
+}
+
+:root[data-theme="dark"] {
+  --canvas: #0c1526;
+  --panel: #12233a;
+  --ink: #e6edf7;
+  --soft: #93a6bd;
+  --edge: #264764;
+  --accent: #22d3ee;
+  --highlight: #fb923c;
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-panel: var(--panel);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-edge: var(--edge);
+  --color-accent: var(--accent);
+  --color-highlight: var(--highlight);
+  --font-sans: var(--font-manrope);
+  --font-display: var(--font-space-grotesk);
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at 12% 20%, rgba(13, 148, 136, 0.18), transparent 32%),
+    radial-gradient(circle at 85% 0%, rgba(234, 88, 12, 0.14), transparent 36%),
+    radial-gradient(circle at 50% 100%, rgba(37, 99, 235, 0.1), transparent 38%),
+    var(--canvas);
+  color: var(--ink);
+  transition: background 260ms ease, color 260ms ease;
+}
+
+.ambient-grid {
+  background-image:
+    linear-gradient(to right, rgba(71, 85, 105, 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(71, 85, 105, 0.09) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1), transparent 88%);
+}
+
+.portfolio-card {
+  border: 1px solid color-mix(in srgb, var(--edge) 82%, white);
+  border-radius: 1.4rem;
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--panel) 96%, white) 0%,
+      color-mix(in srgb, var(--panel) 85%, #e8f0f9) 100%
+    );
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.7) inset,
+    0 24px 45px -32px rgba(3, 12, 28, 0.42);
+  transition: transform 220ms ease, box-shadow 220ms ease,
+    border-color 220ms ease;
+}
+
+.portfolio-card:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--accent) 38%, var(--edge));
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.78) inset,
+    0 28px 52px -32px rgba(6, 17, 39, 0.45);
+}
+
+.section-kicker {
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.19em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.section-title {
+  font-size: clamp(2.25rem, 4vw, 3.4rem);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-22px);
+  }
+}
+
+@media (max-width: 640px) {
+  .portfolio-card {
+    border-radius: 1.1rem;
+  }
+}
