@@ -41,6 +41,13 @@ body {
     var(--canvas);
   color: var(--ink);
   transition: background 260ms ease, color 260ms ease;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+html,
+body {
+  overflow-x: hidden;
 }
 
 .ambient-grid {
@@ -84,10 +91,18 @@ body {
 }
 
 .section-title {
-  font-size: clamp(2.25rem, 4vw, 3.4rem);
-  line-height: 0.98;
+  font-size: clamp(1.65rem, 7vw, 3.15rem);
+  line-height: 1.02;
   letter-spacing: -0.03em;
   color: var(--ink);
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 @keyframes float {
